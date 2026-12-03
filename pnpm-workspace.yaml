@@ -1,0 +1,11 @@
+packages:
+  - client
+  - server
+  - packages/*
+
+onlyBuiltDependencies:
+  - esbuild
+
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver
