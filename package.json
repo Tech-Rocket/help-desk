@@ -9,6 +9,9 @@
     "dev": "pnpm --parallel --filter client --filter server dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
-    "lint": "pnpm -r lint"
+    "lint": "pnpm -r lint",
+    "db:generate": "pnpm --filter @help-desk/db db:generate",
+    "db:migrate": "pnpm --filter @help-desk/db db:migrate",
+    "db:studio": "pnpm --filter @help-desk/db db:studio"
   }
 }

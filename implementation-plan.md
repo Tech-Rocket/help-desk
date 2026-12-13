@@ -14,7 +14,7 @@ Based on `project.scope.md` and `tech-stack.md`. Each phase ends with something 
 - [x] 0.2 Scaffold Next.js (App Router, TypeScript) in `client/`
 - [x] 0.3 Scaffold Hono (Node) in `server/` with a `GET /api/health` route
 - [ ] 0.4 Create Neon project with `dev` and `production` branches; copy pooled and direct connection strings
-- [ ] 0.5 Set up Drizzle (`node-postgres` driver) + `drizzle-kit` in `packages/db/`, connect to the Neon `dev` branch
+- [ ] 0.5 Set up Drizzle (`node-postgres` driver) + `drizzle-kit` in `packages/db/` (done), connect to the Neon `dev` branch (connected; confirm the URLs point at `dev`)
 - [ ] 0.6 Add `.env.example` files (done) and env validation with Zod for both apps (todo)
 - [ ] 0.7 Add shared TypeScript config (done), ESLint (client done), Prettier (todo)
 - [x] 0.8 Install Tailwind + shadcn/ui in `client/`

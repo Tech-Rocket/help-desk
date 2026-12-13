@@ -3,10 +3,8 @@ dist/
 .next/
 out/
 *.tsbuildinfo
-.env
-.env.local
-.env.*.local
-.env.production
+.env*
+!.env.example
 *.log
 .DS_Store
 .vscode/*

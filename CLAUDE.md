@@ -6,6 +6,10 @@ AI-powered help desk. Support emails become tickets; AI classifies them, summari
 - Tech choices: `tech-stack.md`
 - Roadmap and progress: `implementation-plan.md`. Tick tasks off there when they are done. Only tick a task when all of it is done; if only part is done, say which part.
 
+## Brainstorming: prompts that start with `question:`
+
+When a prompt starts with `question:` (any capitalization), the user wants to brainstorm. **Do not implement anything**: no creating or editing files, installing packages, running migrations or committing. Reading code and looking up docs is fine. Discuss options and trade-offs and give a recommendation, then wait. Implement only when a later prompt without the prefix asks for it.
+
 ## Documentation: use Context7
 
 Library APIs change fast and this project uses recent major versions. **Before writing or changing code that uses a library, get up-to-date docs from the Context7 MCP server** (`resolve-library-id`, then `query-docs`). Do this even when you think you know the API.
@@ -21,7 +25,7 @@ Library APIs change fast and this project uses recent major versions. **Before w
 |---|---|
 | `client/` | Next.js 16 frontend (App Router, Turbopack, `cacheComponents`), React 19, Tailwind 4, shadcn/ui (base-nova). Port 3000. |
 | `server/` | Hono 4 API on `@hono/node-server`, run with `tsx`. Port 4000. |
-| `packages/db/` | `@help-desk/db`: shared Drizzle schema (placeholder for now) |
+| `packages/db/` | `@help-desk/db`: shared Drizzle client (`createDb`), schema (`src/schema.ts`, empty for now) and migrations (`drizzle/`) |
 
 ## Commands (run from the root)
 
@@ -32,6 +36,9 @@ pnpm --filter server dev
 pnpm typecheck              # client runs `next typegen` first
 pnpm lint
 pnpm build
+pnpm db:generate            # create a migration from packages/db/src/schema.ts
+pnpm db:migrate             # apply migrations (uses DATABASE_URL_DIRECT)
+pnpm db:studio
 ```
 
 Always use `pnpm`, never npm or yarn. Add dependencies with `pnpm --filter <pkg> add <dep>`.
@@ -43,7 +50,7 @@ Always use `pnpm`, never npm or yarn. Add dependencies with `pnpm --filter <pkg>
 - The client calls the API only through the typed Hono RPC client in `client/src/lib/api.ts` (`api.health.$get()`), inside TanStack Query hooks. It imports the server's types with `import type` only.
 - The server uses ESM with NodeNext, so relative imports need a `.js` extension (`./app.js`).
 - CORS allows `CLIENT_URL` with `credentials: true`; the client sends `credentials: "include"`. This is needed for Better Auth's cookie-based sessions.
-- Env files: `client/.env.local` (`NEXT_PUBLIC_API_URL`) and `server/.env` (`PORT`, `CLIENT_URL`). Keep the `.env.example` files up to date, and never commit real `.env` files.
+- Env files: `client/.env.local` (`NEXT_PUBLIC_API_URL`) and `server/.env` (`PORT`, `CLIENT_URL`, `DATABASE_URL`, `DATABASE_URL_DIRECT`; drizzle-kit reads this file too). Keep the `.env.example` files up to date, and never commit real `.env` files.
 
 ## Decisions already made
 

@@ -8,7 +8,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@help-desk/db": "workspace:*",
     "@hono/node-server": "^2.1.3",
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^0.45.4",
     "hono": "^4.13.16"
   },
   "devDependencies": {
