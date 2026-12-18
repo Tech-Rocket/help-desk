@@ -25,7 +25,7 @@ Library APIs change fast and this project uses recent major versions. **Before w
 |---|---|
 | `client/` | Next.js 16 frontend (App Router, Turbopack, `cacheComponents`), React 19, Tailwind 4, shadcn/ui (base-nova). Port 3000. |
 | `server/` | Hono 4 API on `@hono/node-server`, run with `tsx`. Port 4000. |
-| `packages/db/` | `@help-desk/db`: shared Drizzle client (`createDb`), schema (`src/schema.ts`, empty for now) and migrations (`drizzle/`) |
+| `packages/db/` | `@help-desk/db`: shared Drizzle client (`createDb`), schema (`src/schema.ts`) and migrations (`drizzle/`) |
 
 ## Commands (run from the root)
 
@@ -50,7 +50,7 @@ Always use `pnpm`, never npm or yarn. Add dependencies with `pnpm --filter <pkg>
 - The client calls the API only through the typed Hono RPC client in `client/src/lib/api.ts` (`api.health.$get()`), inside TanStack Query hooks. It imports the server's types with `import type` only.
 - The server uses ESM with NodeNext, so relative imports need a `.js` extension (`./app.js`).
 - CORS allows `CLIENT_URL` with `credentials: true`; the client sends `credentials: "include"`. This is needed for Better Auth's cookie-based sessions.
-- Env files: `client/.env.local` (`NEXT_PUBLIC_API_URL`) and `server/.env` (`PORT`, `CLIENT_URL`, `DATABASE_URL`, `DATABASE_URL_DIRECT`; drizzle-kit reads this file too). Keep the `.env.example` files up to date, and never commit real `.env` files.
+- Env files: `client/.env.local` (`NEXT_PUBLIC_API_URL`) and `server/.env` (`PORT`, `CLIENT_URL`, `DATABASE_URL`, `DATABASE_URL_DIRECT`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`; drizzle-kit reads this file too). Keep the `.env.example` files up to date, and never commit real `.env` files.
 
 ## Decisions already made
 

@@ -14,7 +14,7 @@ Based on `project.scope.md` and `tech-stack.md`. Each phase ends with something 
 - [x] 0.2 Scaffold Next.js (App Router, TypeScript) in `client/`
 - [x] 0.3 Scaffold Hono (Node) in `server/` with a `GET /api/health` route
 - [ ] 0.4 Create Neon project with `dev` and `production` branches; copy pooled and direct connection strings
-- [ ] 0.5 Set up Drizzle (`node-postgres` driver) + `drizzle-kit` in `packages/db/` (done), connect to the Neon `dev` branch (connected; confirm the URLs point at `dev`)
+- [x] 0.5 Set up Drizzle (`node-postgres` driver) + `drizzle-kit` in `packages/db/`, connect to the Neon `dev` branch
 - [ ] 0.6 Add `.env.example` files (done) and env validation with Zod for both apps (todo)
 - [ ] 0.7 Add shared TypeScript config (done), ESLint (client done), Prettier (todo)
 - [x] 0.8 Install Tailwind + shadcn/ui in `client/`
@@ -29,12 +29,12 @@ Based on `project.scope.md` and `tech-stack.md`. Each phase ends with something 
 ## Phase 1 — Database Schema & Authentication
 
 - [ ] 1.1 Define enums: `user_role` (`admin`, `agent`), `ticket_status` (`open`, `resolved`, `closed`), `ticket_category` (`general_question`, `technical_question`, `refund_request`)
-- [ ] 1.2 Generate Better Auth tables (user, session, account, verification) with the Drizzle adapter; add `role` and `active` to user
-- [ ] 1.3 Run first migration
-- [ ] 1.4 Configure Better Auth on Hono: email/password, **database sessions**, public sign-up disabled
-- [ ] 1.5 Configure CORS (`credentials: true`) and `trustedOrigins` so the session cookie works between `client/` and `server/`
+- [ ] 1.2 Generate Better Auth tables (user, session, account, verification) with the Drizzle adapter (done); add `role` and `active` to user (todo)
+- [x] 1.3 Run first migration
+- [x] 1.4 Configure Better Auth on Hono: email/password, **database sessions**, public sign-up disabled
+- [x] 1.5 Configure CORS (`credentials: true`) and `trustedOrigins` so the session cookie works between `client/` and `server/`
 - [ ] 1.6 Seed script: create the initial admin from env vars (`ADMIN_EMAIL`, `ADMIN_PASSWORD`)
-- [ ] 1.7 Hono middleware: `requireAuth` (loads session) and `requireRole('admin')`
+- [ ] 1.7 Hono middleware: `requireAuth` (loads session; done) and `requireRole('admin')` (todo)
 - [ ] 1.8 Login page (form + validation + error state)
 - [ ] 1.9 Logout button
 - [ ] 1.10 Protect app routes in Next.js (redirect to `/login` without a session)
